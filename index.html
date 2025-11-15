@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EventLoop</title>
+
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --accent: #4f46e5;
+            --muted: #6b7280;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; font-family: Inter, system-ui, "Segoe UI", Roboto, Arial; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+            padding: 24px;
+        }
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 20px;
+        }
+        p.lead { margin: 0 0 16px 0; color: var(--muted); font-size: 14px; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+        input[type="text"] {
+            width:100%;
+            padding:10px 12px;
+            border:1px solid #e6e9ef;
+            border-radius:8px;
+            background:#fbfdff;
+            outline:none;
+            font-size:14px;
+        }
+        .output {
+            padding:10px 12px;
+            min-height:40px;
+            border-radius:8px;
+            border:1px dashed #e6e9ef;
+            background:#fcfeff;
+            display:flex;
+            align-items:center;
+            font-size:14px;
+            color:#0f172a;
+        }
+        .hover-box {
+            width:100%;
+            height:80px;
+            border-radius:8px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:#eef2ff;
+            border:1px solid #e0e7ff;
+            transition: all .18s ease;
+            cursor:default;
+        }
+        .hover-style {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(79,70,229,0.12);
+            background: #dbeafe !important;
+        }
+        .controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+        button {
+            padding:10px 14px;
+            border-radius:8px;
+            border:none;
+            background: var(--accent);
+            color:white;
+            font-weight:600;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Приклад подій JavaScript</h1>
+        <p class="lead">Кожна секція відповідає за свій пункт завдання.</p>
+
+        <div style="margin-bottom:14px;">
+            <label for="enterInput">1) Введіть текст і натисніть Enter (текст відобразиться ТІЛЬКИ після Enter):</label>
+            <div style="display:flex; gap:12px; align-items:center;">
+                <input id="enterInput" type="text" placeholder="Наберіть і натисніть Enter">
+                <div id="enterOutput" class="output" aria-live="polite">Тут з'явиться текст після Enter</div>
+            </div>
+            <div class="note">Покажчик: якщо редагувати цей інпут, виведення зміниться тільки при натисканні Enter.</div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+            <label for="liveInput">2) Введення (відображається миттєво при введенні):</label>
+            <div style="display:flex; gap:12px; align-items:center;">
+                <input id="liveInput" type="text" placeholder="Почніть вводити...">
+                <div id="liveOutput" class="output" aria-live="polite">Тут з'явиться текст в реальному часі</div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-bottom:14px;">
+            <div>
+                <label>3) При відведенні курсора — змінює колір:</label>
+                <div id="leaveBox" class="hover-box">Наведіть мишку, потім відведіть</div>
+            </div>
+            <div>
+                <label>4) При наведенні — додається клас для стилю:</label>
+                <div id="hoverBox" class="hover-box">Наведіть сюди</div>
+            </div>
+        </div>
+
+        <div style="margin-bottom:8px;">
+            <label>5) Кнопка — змінює колір фону сторінки:</label>
+            <div class="controls">
+                <button id="colorBtn">Змінити фон</button>
+                <div class="note">Фон змінюється випадковим кольором. Натисніть ще раз для нового кольору.</div>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
